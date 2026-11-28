@@ -775,7 +775,7 @@ export async function gradeSubmissionHandler(data: { id: string }, context: any)
     const allUnanswered =
       !isScanned &&
       /Respuesta:/.test(typed) &&
-      typed.split(/Respuesta:/).slice(1).every((part) => part.trim().startsWith("(sin responder)"));
+      typed.split(/Respuesta:/).slice(1).every((part: string) => part.trim().startsWith("(sin responder)"));
     const contentWeight = 100 - hwWeight;
 
     const system = `Eres un corrector experto. Trabajas en dos capas independientes:

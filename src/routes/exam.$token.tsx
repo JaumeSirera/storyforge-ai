@@ -5,7 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { getExam, recordExamPhoto, startExam, submitExam } from "@/lib/assessment-candidates.functions";
 import { ExamIdentityPhoto } from "@/components/ExamIdentityPhoto";
 import { OralAnswerRecorder } from "@/components/OralAnswerRecorder";
-import type { ExamPayload } from "@/lib/assessment-candidates-shared";
+import { candidateInstructions, type ExamPayload } from "@/lib/assessment-candidates-shared";
 import { CLIENT_VERSION } from "@/lib/app-version";
 import { BURST_CHARS, emptyIntegrity, type ExamIntegrity } from "@/lib/exam-integrity";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
