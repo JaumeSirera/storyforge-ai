@@ -27,6 +27,7 @@ import {
 
 import { loadUserKeys } from "./user-keys.functions";
 import { assessDb, assessAdminDb } from "./assessments-repo.server";
+import { applyManualReview, type ManualQuestionScore } from "./assessment-manual-review";
 
 const BUCKET = "assessments";
 const MAX_PAGE_BYTES = 15 * 1024 * 1024;
@@ -715,6 +716,34 @@ export async function getSubmissionHandler(data: { id: string }, context: any) {
     annotations,
     permissions,
   };
+}
+
+export async function saveManualReviewHandler(
+  data: { id: string; scores: ManualQuestionScore[]; note: string; gradedAt: string | null },
+  context: any,
+) {
+  const { assertSubmissionPermission } = await import("./assessment-roles.server");
+  const { assessmentId } = await assertSubmissionPermission(data.id, "grade", context);
+  const db = assessDb(context);
+  const { data: row, error } = await db.from("assessment_submissions").select(SUBMISSION_COLUMNS).eq("id", data.id).single();
+  if (error || !row) throw new Error(error?.message ?? "Entrega no encontrada.");
+  if (row.status === "grading") throw new Error("Espera a que termine la corrección en curso.");
+  if ((row.graded_at ?? null) !== data.gradedAt) throw new Error("La nota ha cambiado. Recarga la pantalla antes de guardar.");
+  const { data: blueprint, error: assessmentError } = await db.from("assessments").select(ASSESSMENT_COLUMNS).eq("id", assessmentId).single();
+  if (assessmentError || !blueprint) throw new Error(assessmentError?.message ?? "Prueba no encontrada.");
+  const reviewedAt = new Date().toISOString();
+  const evaluation = applyManualReview(mapAssessment(blueprint), mapSubmission(row), data.scores, {
+    reviewerId: context.userId, reviewedAt, note: data.note,
+  });
+  let update = db.from("assessment_submissions").update({
+    evaluation, score: evaluation.score, max_score: evaluation.maxScore,
+    status: "graded", error_message: null, graded_at: reviewedAt,
+    approval_status: "pending", approval_note: "", approved_at: null, approved_by: null,
+  }).eq("id", data.id);
+  update = row.graded_at ? update.eq("graded_at", row.graded_at) : update.is("graded_at", null);
+  const { data: saved, error: saveError } = await update.select(SUBMISSION_COLUMNS).single();
+  if (saveError || !saved) throw new Error(saveError?.message ?? "La nota ha cambiado. Recarga antes de guardar.");
+  return { submission: mapSubmission(saved) };
 }
 
 /** Descarga las páginas y las convierte en partes multimodales para el modelo. */

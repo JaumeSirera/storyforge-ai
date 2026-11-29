@@ -267,6 +267,13 @@ export const EvaluationSchema = z.object({
   breakdown: z.array(ScoreDimensionSchema).default([]),
   recommendations: z.array(z.string()).default([]),
   conclusion: z.string().default(""),
+  manualReview: z.object({
+    reviewerId: z.string(),
+    reviewedAt: z.string(),
+    note: z.string(),
+    originalScore: z.number(),
+    originalAnswers: z.array(z.object({ questionId: z.string(), score: z.number() })),
+  }).optional(),
 });
 export type AssessmentEvaluation = z.infer<typeof EvaluationSchema>;
 

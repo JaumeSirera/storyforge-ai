@@ -16,6 +16,7 @@ import {
   updateAssessmentBlueprintHandler,
   validateAssessmentSourceHandler,
   validateFiles,
+  saveManualReviewHandler,
 
 } from "./assessments.server";
 
@@ -164,6 +165,16 @@ export const gradeSubmission = createServerFn({ method: "POST" })
   .middleware([requireAnyAuth])
   .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => gradeSubmissionHandler(data, context));
+
+export const saveManualReview = createServerFn({ method: "POST" })
+  .middleware([requireAnyAuth])
+  .inputValidator((input: unknown) => z.object({
+    id: z.string().uuid(),
+    scores: z.array(z.object({ questionId: z.string().max(40), score: z.number().min(0).max(100) })).min(1).max(40),
+    note: z.string().trim().max(4000).default(""),
+    gradedAt: z.string().nullable(),
+  }).parse(input))
+  .handler(async ({ data, context }) => saveManualReviewHandler(data, context));
 
 export const deleteSubmission = createServerFn({ method: "POST" })
   .middleware([requireAnyAuth])

@@ -88,6 +88,7 @@ import { Route as AuthenticatedAppSimulationsIdEditRouteImport } from './routes/
 import { Route as AuthenticatedAppSimulationsIdReviewRouteImport } from './routes/_authenticated/app.simulations.$id.review'
 import { Route as AuthenticatedAppSimulationsIdSessionsRouteImport } from './routes/_authenticated/app.simulations.$id.sessions'
 import { Route as AuthenticatedAppAssessmentsIdSubmissionsSidRouteImport } from './routes/_authenticated/app.assessments.$id.submissions.$sid'
+import { Route as AuthenticatedAppAssessmentsIdSubmissionsSidReviewRouteImport } from './routes/_authenticated/app.assessments.$id.submissions.$sid_.review'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -532,6 +533,12 @@ const AuthenticatedAppAssessmentsIdSubmissionsSidRoute =
     path: '/app/assessments/$id/submissions/$sid',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAppAssessmentsIdSubmissionsSidReviewRoute =
+  AuthenticatedAppAssessmentsIdSubmissionsSidReviewRouteImport.update({
+    id: '/app/assessments/$id/submissions/$sid_/review',
+    path: '/app/assessments/$id/submissions/$sid/review',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -612,6 +619,7 @@ export interface FileRoutesByFullPath {
   '/app/capture/$id/': typeof AuthenticatedAppCaptureIdIndexRoute
   '/app/simulations/$id/': typeof AuthenticatedAppSimulationsIdIndexRoute
   '/app/assessments/$id/submissions/$sid': typeof AuthenticatedAppAssessmentsIdSubmissionsSidRoute
+  '/app/assessments/$id/submissions/$sid/review': typeof AuthenticatedAppAssessmentsIdSubmissionsSidReviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -691,6 +699,7 @@ export interface FileRoutesByTo {
   '/app/capture/$id': typeof AuthenticatedAppCaptureIdIndexRoute
   '/app/simulations/$id': typeof AuthenticatedAppSimulationsIdIndexRoute
   '/app/assessments/$id/submissions/$sid': typeof AuthenticatedAppAssessmentsIdSubmissionsSidRoute
+  '/app/assessments/$id/submissions/$sid/review': typeof AuthenticatedAppAssessmentsIdSubmissionsSidReviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -773,6 +782,7 @@ export interface FileRoutesById {
   '/_authenticated/app/capture/$id/': typeof AuthenticatedAppCaptureIdIndexRoute
   '/_authenticated/app/simulations/$id/': typeof AuthenticatedAppSimulationsIdIndexRoute
   '/_authenticated/app/assessments/$id/submissions/$sid': typeof AuthenticatedAppAssessmentsIdSubmissionsSidRoute
+  '/_authenticated/app/assessments/$id/submissions/$sid_/review': typeof AuthenticatedAppAssessmentsIdSubmissionsSidReviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -855,6 +865,7 @@ export interface FileRouteTypes {
     | '/app/capture/$id/'
     | '/app/simulations/$id/'
     | '/app/assessments/$id/submissions/$sid'
+    | '/app/assessments/$id/submissions/$sid/review'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -934,6 +945,7 @@ export interface FileRouteTypes {
     | '/app/capture/$id'
     | '/app/simulations/$id'
     | '/app/assessments/$id/submissions/$sid'
+    | '/app/assessments/$id/submissions/$sid/review'
   id:
     | '__root__'
     | '/'
@@ -1015,6 +1027,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/capture/$id/'
     | '/_authenticated/app/simulations/$id/'
     | '/_authenticated/app/assessments/$id/submissions/$sid'
+    | '/_authenticated/app/assessments/$id/submissions/$sid_/review'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1620,6 +1633,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppAssessmentsIdSubmissionsSidRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/app/assessments/$id/submissions/$sid_/review': {
+      id: '/_authenticated/app/assessments/$id/submissions/$sid_/review'
+      path: '/app/assessments/$id/submissions/$sid/review'
+      fullPath: '/app/assessments/$id/submissions/$sid/review'
+      preLoaderRoute: typeof AuthenticatedAppAssessmentsIdSubmissionsSidReviewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -1695,6 +1715,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAppCaptureIdIndexRoute: typeof AuthenticatedAppCaptureIdIndexRoute
   AuthenticatedAppSimulationsIdIndexRoute: typeof AuthenticatedAppSimulationsIdIndexRoute
   AuthenticatedAppAssessmentsIdSubmissionsSidRoute: typeof AuthenticatedAppAssessmentsIdSubmissionsSidRoute
+  AuthenticatedAppAssessmentsIdSubmissionsSidReviewRoute: typeof AuthenticatedAppAssessmentsIdSubmissionsSidReviewRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -1731,6 +1752,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedAppSimulationsIdIndexRoute,
   AuthenticatedAppAssessmentsIdSubmissionsSidRoute:
     AuthenticatedAppAssessmentsIdSubmissionsSidRoute,
+  AuthenticatedAppAssessmentsIdSubmissionsSidReviewRoute:
+    AuthenticatedAppAssessmentsIdSubmissionsSidReviewRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

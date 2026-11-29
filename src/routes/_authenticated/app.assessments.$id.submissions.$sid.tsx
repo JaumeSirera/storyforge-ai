@@ -21,7 +21,7 @@ import { TranscriptionConfidenceCard } from "@/components/TranscriptionConfidenc
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, CheckCircle2, Download, Loader2, RefreshCw, Undo2, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Download, Loader2, RefreshCw, Undo2, XCircle, Pencil } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/app/assessments/$id/submissions/$sid")({
@@ -126,7 +126,14 @@ function SubmissionReport() {
             {submission.gradedAt ? new Date(submission.gradedAt).toLocaleString() : "sin corregir"}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {permissions?.canGrade && (
+            <Button variant="outline" asChild>
+              <Link to="/app/assessments/$id/submissions/$sid/review" params={{ id, sid }}>
+                <Pencil className="mr-2 h-4 w-4" /> Corregir manualmente
+              </Link>
+            </Button>
+          )}
           {permissions?.canGrade && (
           <Button variant="secondary" onClick={() => regrade.mutate()} disabled={regrade.isPending}>
             {regrade.isPending ? (
@@ -142,6 +149,14 @@ function SubmissionReport() {
           </Button>
         </div>
       </div>
+
+      {evaluation?.manualReview && (
+        <div className="border-l-2 border-primary bg-muted p-4 text-sm space-y-1">
+          <p className="font-semibold">Calificación revisada manualmente · {new Date(evaluation.manualReview.reviewedAt).toLocaleString("es-ES")}</p>
+          <p>Nota anterior: {evaluation.manualReview.originalScore.toFixed(2)} / {evaluation.maxScore}. Los comentarios de la IA no se han regenerado.</p>
+          {evaluation.manualReview.note && <p className="whitespace-pre-wrap">{evaluation.manualReview.note}</p>}
+        </div>
+      )}
 
       <Card>
         <CardHeader>

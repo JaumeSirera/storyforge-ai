@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Examen online
+- [ ] Pantalla de corrección manual: preguntas, respuestas, puntuaciones y guardado de la nota
 - [x] Orden aleatorio de preguntas y opciones por aspirante
 - [x] Detección de respuestas muy parecidas entre aspirantes
 - [x] Ritmo de escritura (respuestas que aparecen de golpe / velocidad inusual)
