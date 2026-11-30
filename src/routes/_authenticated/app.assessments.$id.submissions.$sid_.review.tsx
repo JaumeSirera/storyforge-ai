@@ -90,7 +90,9 @@ function ReviewEditor({ assessment, submission }: { assessment: AssessmentRecord
           {rows.map((row, index) => {
             const value = numericScores[index];
             const invalid = value === undefined || !Number.isFinite(value) || value < 0 || value > row.question.maxPoints;
-            const originalScore = submission.evaluation?.manualReview?.originalAnswers.find((item) => item.questionId === row.question.id)?.score ?? row.answer?.score;
+            const originalScore = submission.evaluation?.manualReview
+              ? submission.evaluation.manualReview.originalAnswers.find((item) => item.questionId === row.question.id)?.score
+              : row.answer?.score;
             return (
               <section key={row.question.id} className="py-6 space-y-4">
                 <div className="flex flex-wrap items-center gap-2">

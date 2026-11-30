@@ -5,7 +5,7 @@ export interface ManualQuestionScore { questionId: string; score: number }
 /** Preserve the exact submitted text, including chosen options and line breaks. */
 export function submittedAnswers(text: string): Map<number, string> {
   const result = new Map<number, string>();
-  for (const block of text.split(/\n\n(?=Pregunta \d+: )/)) {
+  for (const block of text.replace(/\r\n?/g, "\n").split(/\n+(?=Pregunta \d+: )/)) {
     const match = block.match(/^Pregunta (\d+): [\s\S]*?\nRespuesta: ([\s\S]*)$/);
     if (match?.[1] && match[2] !== undefined) result.set(Number(match[1]), match[2].trim());
   }

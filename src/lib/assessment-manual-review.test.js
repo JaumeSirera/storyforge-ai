@@ -15,6 +15,11 @@ test("muestra cada respuesta original sin perder las opciones ni los saltos de l
   expect(reviewQuestions(assessment, submission)[0].score).toBe(0);
   expect(reviewQuestions(assessment, submission)[1].original).toBe("(sin responder)");
 });
+test("separa las respuestas cuando el formulario usa saltos de línea de Windows", () => {
+  const answers = submittedAnswers(submission.extractedText.replaceAll("\n", "\r\n"));
+  expect(answers.get(1)).toBe("Opción elegida: B\nTexto exacto");
+  expect(answers.get(2)).toBe("(sin responder)");
+});
 test("recalcula la nota con los puntos de cada pregunta para un examen digital", () => {
   const evaluation = applyManualReview(assessment, submission, [{ questionId: "q1", score: 2 }, { questionId: "q2", score: 0 }], reviewer);
   expect(evaluation.score).toBe(4);
