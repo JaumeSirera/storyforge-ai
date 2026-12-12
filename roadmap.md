@@ -36,7 +36,7 @@
 ## Vídeos grabados de la asistente por tema (pausado: sin créditos)
 Uno a uno, como «¿Cómo creo una simulación?» (~20 s, voz del saludo, sin fondo, cabeza quieta). Coste aprox. por tema: ~6,5 créditos de vídeo + 3–4 de montaje. Reanudar cuando haya créditos.
 - [x] ¿Cómo creo una simulación?
-- [ ] ¿Cómo reviso y publico una simulación?
+- [x] ¿Cómo reviso y publico una simulación?
 - [ ] ¿Cómo invito a un candidato?
 - [ ] ¿Dónde veo los informes y resultados?
 - [ ] ¿Puedo practicar o comparar candidatos?

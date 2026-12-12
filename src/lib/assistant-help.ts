@@ -56,8 +56,9 @@ export const HELP_TOPICS: HelpTopic[] = [
     question: "¿Cómo reviso y publico una simulación?",
     keywords: ["editar", "editor", "revisar", "revision", "publicar", "publicada", "borrador", "criterios", "cambiar"],
     answer:
-      "En «Mis simulaciones» abre la que quieras. Con «Editar simulación» cambias escenas, preguntas y respuestas. En «Criterios de evaluación» ajustas las competencias que se miden. Cuando esté lista, entra en «Revisión», juega el borrador y pulsa publicar. También puedes activar su página pública.",
+      "En «Mis simulaciones» abre la que quieras. Con «Editar simulación» cambias escenas, preguntas y respuestas. En «Criterios de evaluación» ajustas las competencias. Cuando esté lista, entra en «Revisión», juega el borrador y pulsa «Publicar».",
     link: { to: "/app/simulations", label: "Ir a Mis simulaciones" },
+    video: "/assistant/temas/revisar-publicar-alfa.mp4",
     details: [
       "Abre «Mis simulaciones» y pulsa la simulación.",
       "«Editar simulación»: cambia el texto de cada escena, las preguntas, las respuestas y a qué escena lleva cada una.",

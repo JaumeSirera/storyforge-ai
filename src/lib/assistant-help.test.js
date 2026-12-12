@@ -41,6 +41,7 @@ import { HELP_TOPICS } from "./assistant-help";
 describe("asistente: vídeos grabados por tema", () => {
   it("«¿Cómo creo una simulación?» tiene su vídeo grabado", () => {
     expect(HELP_TOPICS.find((t) => t.id === "crear-simulacion")?.video).toBe("/assistant/temas/crear-simulacion-alfa.mp4");
+    expect(HELP_TOPICS.find((t) => t.id === "editar-simulacion")?.video).toBe("/assistant/temas/revisar-publicar-alfa.mp4");
   });
 
   it("cada vídeo de tema existe en la web publicada", () => {
